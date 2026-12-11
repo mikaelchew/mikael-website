@@ -410,6 +410,17 @@
     if (route && below(route)) io.observe(route);
   }
 
+  // The floating WhatsApp button steps aside while the buy box is on screen,
+  // so it never covers the pay buttons or the card logos (the box has its own WhatsApp help link).
+  function initWaFloat() {
+    var wa = document.querySelector('.wa-float');
+    var buy = document.getElementById('buy');
+    if (!wa || !buy || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      wa.classList.toggle('wa-away', entries[0].isIntersecting);
+    }).observe(buy);
+  }
+
   initNav();
   initTracking();
   initForms();
@@ -420,4 +431,5 @@
   initDownloadPage();
   initResendForm();
   initMotion();
+  initWaFloat();
 })();
