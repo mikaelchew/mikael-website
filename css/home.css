@@ -13,7 +13,6 @@
 .ph-bar .lang-opt.is-current,.ph-bar .bar-cta { color:var(--ph-cream); background:var(--ph-red); }
 .ph-bar .lang-link:hover { background:#ede6d8; }
 .ph-bar .nav a:hover { color:var(--ph-red); }
-.ph-bar .bar-cta { display:none; } /* Home book CTA remains in the feature and original campaign. */
 .ph-bar-contact { display:inline-flex; align-items:center; min-height:44px; padding:0 .85em; color:var(--ph-cream); background:var(--ph-red); font-weight:800; text-decoration:none; border-radius:3px; }
 .ph-bar-contact:hover,.ph-button-primary:hover { background:#762b23;color:#fff; }
 .ph-bar :focus-visible,.personal-home :focus-visible { outline-color:var(--ph-red); }
@@ -88,3 +87,5 @@ html:lang(zh-Hant) .personal-home :is(h1,h2,h3) { word-break:normal; }
   .ph-about { grid-template-columns:minmax(0,1fr); }
   .ph-about img { aspect-ratio:1.55; }
 }
+
+.ph-end .ph-contact { margin-top: 0; }

@@ -409,3 +409,15 @@ html:lang(zh-Hant) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhe
   .page-head .legend .v, .page-head .legend .vs { animation: none; }
   .c:hover, .brief:hover { transform: none; }
 }
+
+/* floating WhatsApp: phones only, one tap to reach Mikael */
+.wa-float { display: none; }
+@media (max-width: 760px) {
+  .wa-float { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60; display: inline-flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 0 16px 0 13px; border-radius: 999px; background: #1f7a4d; color: #fff; font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 18px -6px rgba(0,0,0,.45); }
+  .wa-float svg { width: 22px; height: 22px; }
+  .wa-float:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #1f7a4d; }
+  body:has(article.chapter-body) .wa-float, body.buy-flow .wa-float { display: none; }
+}
+@media print { .wa-float { display: none !important; } }
