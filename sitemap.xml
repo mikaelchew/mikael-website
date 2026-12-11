@@ -181,6 +181,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.mikaelchew.com/omega-balance/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.mikaelchew.com/blog/winning-gen-z.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.mikaelchew.com/blog/winning-gen-z.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.mikaelchew.com/zh/blog/winning-gen-z.html"/>
