@@ -9,6 +9,7 @@ DOMAIN = "https://www.mikaelchew.com"
 
 # Curated zh title/description for pages without a clean H1 source
 OVERRIDES = {
+ "academy.html": ("直銷孫子兵法學院｜周俊德 Mikael Chew", "周俊德 Mikael Chew 以《直銷孫子兵法之不戰而勝》為基礎，提供直銷策略、邀約及領導實戰學習。課程籌備中。"),
  "index.html": ("Mikael Chew｜直銷策略、演講與營養健康",
                 "周俊德（Mikael Chew）是馬來西亞的直銷策略導師、Zinzino 獨立事業夥伴、講者及作家。了解檢測營養、輔導合作與他的著作。"),
  "404.html": ("找不到頁面 — Mikael Chew",

@@ -21,6 +21,14 @@
 
   // ---------- Navigation (phone menu) ----------
   function initNav() {
+    var nav = document.getElementById('site-nav');
+    if (nav && !nav.querySelector('[data-nav="academy"]')) {
+      var academyLink = document.createElement('a');
+      academyLink.href = zh ? '/zh/academy.html' : '/academy.html';
+      academyLink.dataset.nav = 'academy';
+      academyLink.textContent = zh ? '學院' : 'Academy';
+      nav.appendChild(academyLink);
+    }
     var btn = document.querySelector('.menu-btn');
     if (!btn) return;
     var setOpen = function (open) {
