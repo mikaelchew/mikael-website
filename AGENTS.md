@@ -127,8 +127,8 @@ The book launch is a 12-week campaign in three phases:
 - The site has both English pages at root and a Chinese mirror under `zh/` — always run `build_zh.py` after editing any page that has a Chinese equivalent
 - `book.html` is the critical page to keep updated throughout the campaign; it starts as "Coming Soon" and goes live on launch day
 - Distribution is primarily via mikaelchew.com direct sales (highest margin, captures customer data); secondary channels are Amazon, Malaysian bookstores (MPH, Kinokuniya, Popular), bulk orders, and speaking events
-- Pricing: **eBook RM 29.90 direct / USD 9.99 Kindle (raised from 7.99 on 2026-09-29 — KDP draft set at 9.99, 70% band now $2.99–$12.99)**; physical RM 79–99 indicative, not yet confirmed
-- Book is written in Traditional Chinese; the English edition ("The Art of War for Direct Selling: Winning Without Fighting") is targeted for the same 20 Oct launch, RM 29.90 direct for either edition (see "English edition switch")
+- Pricing: **eBook RM 35.00 direct (new purchases, approved 23 Dec 2026; previously RM 29.90) / USD 9.99 Kindle (raised from 7.99 on 2026-09-29 — KDP draft set at 9.99, 70% band now $2.99–$12.99)**; physical RM 79–99 indicative, not yet confirmed
+- Book is written in Traditional Chinese; the English edition ("The Art of War for Direct Selling: Winning Without Fighting") is targeted for the same 20 Oct launch, RM 35.00 direct for either edition for new purchases (historical paid orders retain their original price) (see "English edition switch")
 - All campaign tracking checklists live in `BOOK_LAUNCH_PLAN.md` — update checkboxes there as tasks complete
 
 ## Open tasks / next steps

@@ -25,7 +25,7 @@ A dual perspective few in the industry hold: 8 years building teams in the field
 - Readers arrive from Facebook, LinkedIn, WhatsApp and email (the Kit launch list), largely on phones, and also read on desktop.
 - The book is written in Traditional Chinese; the site is English-first with a generated Traditional Chinese mirror under `/zh/` (`build_zh.py`).
 - Chapter 1 is published ungated as `chapter-1.html`, generated from the manuscript by `build_chapter.py`; never hand-edit it.
-- Direct sale: ebook RM 29.90 via the site's Billplz (FPX) checkout; Kindle USD 9.99. Print price not yet confirmed.
+- Direct sale: ebook RM 35.00 via the site's Billplz (FPX) checkout; Kindle USD 9.99. Print price not yet confirmed.
 
 ## Capabilities and Constraints
 

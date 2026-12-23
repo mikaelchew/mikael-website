@@ -30,7 +30,7 @@
  *   ADMIN_EMAIL        where failure alerts go
  *   RESEND_TOKEN       random string; lets you re-send a copy by hand
  *   BILLPLZ_COLLECTION_ID  the collection bills are created under (e.g. kd1zdpfg)
- *   PRICE_CENTS        price in cents — 2990 for RM 29.90
+ *   PRICE_CENTS        price in cents — 3500 for RM 35.00
  *   REDIRECT_URL       https://www.mikaelchew.com/book-thank-you.html
  *   KIT_URL_ZH         link to the Chinese Leader's Training Kit folder (buyer gift; kept out of this public repo)
  *   KIT_URL_EN         link to the English Leader's Training Kit folder
@@ -429,7 +429,7 @@ function handleBuy_(p) {
       collection_id: prop_('BILLPLZ_COLLECTION_ID', ''),
       email: email,
       name: name,
-      amount: lang === 'en' ? prop_('PRICE_CENTS_EN', prop_('PRICE_CENTS', '2990')) : prop_('PRICE_CENTS', '2990'),
+      amount: lang === 'en' ? prop_('PRICE_CENTS_EN', prop_('PRICE_CENTS', '3500')) : prop_('PRICE_CENTS', '3500'),
       callback_url: exec,
       redirect_url: prop_('REDIRECT_URL', ''),
       reference_1_label: 'Edition',
@@ -712,7 +712,7 @@ function stripeCheckout_(email, name, lang) {
       'payment_method_types[0]': 'card',
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'myr',
-      'line_items[0][price_data][unit_amount]': en ? prop_('PRICE_CENTS_EN', prop_('PRICE_CENTS', '2990')) : prop_('PRICE_CENTS', '2990'),
+      'line_items[0][price_data][unit_amount]': en ? prop_('PRICE_CENTS_EN', prop_('PRICE_CENTS', '3500')) : prop_('PRICE_CENTS', '3500'),
       'line_items[0][price_data][product_data][name]': en
         ? 'The Art of War for Direct Selling (ebook, EPUB + PDF)'
         : '直銷孫子兵法之不戰而勝（電子書 EPUB + PDF）',

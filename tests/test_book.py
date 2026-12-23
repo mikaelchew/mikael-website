@@ -40,7 +40,7 @@ class BookTest(unittest.TestCase):
         self.assertEqual(sorted(form.xpath('.//input/@name')), ["edition", "edition", "email", "name", "website"])
         self.assertTrue(form.xpath('.//*[contains(@class,"book-buy-status")][@role="status"]'))
         text = root.xpath('//*[@id="buy"]')[0].text_content()
-        for must in ("RM 29.90", "USD 9.99", "online banking (FPX)", "Ignite Ventures", "Refund policy"):
+        for must in ("RM 35.00", "USD 9.99", "online banking (FPX)", "Ignite Ventures", "Refund policy"):
             self.assertIn(must, text, must)
         self.assertNotIn("BEST VALUE", text)
 

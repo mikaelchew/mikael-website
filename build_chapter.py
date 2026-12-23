@@ -187,7 +187,7 @@ def convert_figures(docx, figures=FIGURES, suffix=''):
 MID_CTA_HTML = '''<aside class="chapter-cta chapter-cta-soft" lang="en">
   <p data-en="Still with me? The other twelve chapters go further: prospecting, invitation, the golden 72 hours, leading without being needed." data-zh="還在看？後面十二章走得更遠：拓客、邀約、黃金72小時，以及怎麼帶團隊帶到不需要你。">Still with me? The other twelve chapters go further: prospecting, invitation, the golden 72 hours, leading without being needed.</p>
   <a href="book.html" class="btn btn--ghost when-prelaunch" data-en="See the full book (on sale 20 October)" data-zh="看完整本書（10月20日上市）">See the full book (on sale 20 October)</a>
-  <a href="book.html#buy" class="btn when-launched" data-en="Get the book: RM 29.90" data-zh="購買電子書：RM 29.90">Get the book: RM 29.90</a>
+  <a href="book.html#buy" class="btn when-launched" data-en="Get the book: RM 35.00" data-zh="購買電子書：RM 35.00">Get the book: RM 35.00</a>
 </aside>'''
 
 
@@ -267,7 +267,7 @@ def build_page(chapter_html, en_title):
       <p data-en="The rest of the book turns this into a system: who to approach and why, how to invite without a script, the 72 hours that decide whether a new partner stays, and how to build something that grows when you are not there." data-zh="後面的章節把這件事變成一套系統：該找誰、為什麼找他，怎麼邀約而不靠話術，決定新人去留的72小時，以及怎麼建立一個你不在也會長的事業。">The rest of the book turns this into a system: who to approach and why, how to invite without a script, the 72 hours that decide whether a new partner stays, and how to build something that grows when you are not there.</p>
       <div class="cta-actions">
         <a href="book.html" class="btn when-prelaunch" data-en="See the book (on sale 20 October)" data-zh="看本書（10月20日上市）">See the book (on sale 20 October)</a>
-        <a href="book.html#buy" class="btn when-launched" data-en="Get the book: RM 29.90" data-zh="購買電子書：RM 29.90">Get the book: RM 29.90</a>
+        <a href="book.html#buy" class="btn when-launched" data-en="Get the book: RM 35.00" data-zh="購買電子書：RM 35.00">Get the book: RM 35.00</a>
         <a href="{wa}" data-href-zh="{wa_zh}" class="btn btn--ghost" target="_blank" rel="noopener" data-en="Rather talk? Message me" data-zh="想聊聊？傳訊息給我">Rather talk? Message me</a>
       </div>
       <form class="field" action="https://app.kit.com/forms/9983525/subscriptions" method="post" data-ajax>

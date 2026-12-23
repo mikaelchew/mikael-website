@@ -155,7 +155,7 @@
         var stripe = !!(e.submitter && e.submitter.value === 'stripe');
         trackEvent('begin_checkout', {
           currency: 'MYR',
-          value: 29.90,
+          value: 35.00,
           items: [{ item_name: 'Ebook ' + edition + ' edition', item_variant: (zh ? 'zh' : 'en') + ' page' }],
           source_page: window.location.pathname
         });
