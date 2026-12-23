@@ -123,6 +123,7 @@
             <a class="btn when-launched" href="#buy" data-en="Buy the ebook" data-zh="購買電子書">購買電子書</a>
             <a class="btn btn--ghost" href="chapter-1.html"><span data-en="Read Chapter 1 free" data-zh="免費試讀第一章">免費試讀第一章</span>
               <svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></a>
+            <a class="btn btn--ghost when-launched" href="#print-interest" data-en="Printed book interest" data-zh="紙本書意願登記">紙本書意願登記</a>
             <a class="btn btn--ghost when-prelaunch" href="#notify" data-en="Tell me on launch day" data-zh="上市當天通知我">上市當天通知我</a>
           </div>
         </div>
@@ -266,7 +267,7 @@
         <h3 data-en="Buy the ebook" data-zh="購買電子書">購買電子書</h3>
         <div class="amount num">RM 35.00</div>
         <ul>
-          <li style="font-weight:700" data-en="Ebook only: nothing is posted. A print edition comes later." data-zh="這是電子書，不會寄出實體書。紙本版之後推出。">這是電子書，不會寄出實體書。紙本版之後推出。</li>
+          <li style="font-weight:700" data-en="Ebook only: nothing is posted. Register your interest in a possible print edition." data-zh="這是電子書，不會寄出實體書。若想要紙本版，歡迎登記意願。">這是電子書，不會寄出實體書。若想要紙本版，歡迎登記意願。</li>
           <li data-en="EPUB + PDF, both included" data-zh="EPUB + PDF，兩種格式都有">EPUB + PDF，兩種格式都有</li>
           <!-- Billplz collection 0ik5ruvm: Online Banking, plus Billplz Card (Visa/Mastercard) since 20 Oct 2026.
                E-wallets are not enabled; add them here only once they are live. -->
@@ -332,18 +333,32 @@
     </div>
   </section>
 
-  <!-- PRINT WAITLIST: stays visible after launch. No date or price here until the printer confirms one. -->
-  <section class="sec wrap" id="print" aria-labelledby="pr-h">
-    <h2 class="sec-h" id="pr-h" data-en="Rather hold it in your hands?" data-zh="想要一本拿在手上的書？">想要一本拿在手上的<wbr>書？</h2>
-    <p class="lead" data-en="A printed edition is in the works. Join the print list and I'll email you when copies can be ordered, with the date and the price." data-zh="紙本版正在籌備中。加入紙本通知名單，可以訂購時我會寫信告訴你，附上日期與價格。">紙本版正在籌備中。加入紙本通知名單，可以訂購時我會寫信告訴你，附上日期與價格。</p>
-    <form class="field" action="https://app.kit.com/forms/9983525/subscriptions" method="post" data-ajax style="margin-top:18px">
-      <label class="sr" for="pr-em" data-en="Email address" data-zh="電子郵件">電子郵件</label>
-      <input id="pr-em" type="email" name="email_address" placeholder="你的電子郵件" data-en="Your email" data-zh="你的電子郵件" autocomplete="email" required>
-      <input type="hidden" name="tags" value="book-print">
-      <button type="submit" data-en="Tell me when it's in print" data-zh="紙本上市時通知我">紙本上市時通知我</button>
+  <!-- PRINT WAITLIST: explicit print-only opt-in; no date or price until a print run is confirmed. -->
+  <section class="sec wrap" id="print" aria-labelledby="print-interest">
+    <h2 class="sec-h" id="print-interest" style="scroll-margin-top:100px" data-en="Would you like a printed copy?" data-zh="想要一本紙本《不戰而勝》嗎？">想要一本紙本《不戰而勝》嗎？</h2>
+    <p class="lead" data-en="I’m considering a printed edition of The Art of War for Direct Selling. Register your interest and help me decide whether to arrange a print run." data-zh="我正在考慮推出《直銷孫子兵法之不戰而勝》的紙本版。留下你的意願，讓我了解有多少讀者想要紙本書。">我正在考慮推出《直銷孫子兵法之不戰而勝》的紙本版。留下你的意願，讓我了解有多少讀者想要紙本書。</p>
+    <script defer src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+    <style>
+      #print .formkit-alert:empty{display:none}
+      #print .formkit-alert{list-style:none;padding:12px;border-radius:4px;margin:12px 0}
+      #print .formkit-alert-success{background:#e6efe6;color:#214d29}
+      #print .formkit-alert-error{background:#f7e8e4;color:#8f2720}
+      #print .formkit-spinner{display:none}
+      #print .formkit-submit[data-active]{opacity:.7;cursor:wait}
+    </style>
+    <form action="https://app.kit.com/forms/10374474/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10374474" data-uid="92a896c01d" data-format="inline" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Thank you! Your print-edition interest has been registered. No payment or order is required. 謝謝！已成功登記紙本書意願，無需付款或訂購。&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:true,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;timer&quot;:5},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;timer&quot;:5}},&quot;version&quot;:&quot;5&quot;}" aria-describedby="print-note">
+      <div data-style="clean">
+        <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert" role="status"></ul>
+        <div class="field" data-element="fields" style="margin-top:18px">
+          <label class="sr" for="pr-em" data-en="Email address" data-zh="電子郵件">電子郵件</label>
+          <input id="pr-em" class="formkit-input" type="email" name="email_address" placeholder="你的電子郵件" data-en="Your email address" data-zh="你的電子郵件" autocomplete="email" required>
+          <button type="submit" data-element="submit" class="formkit-submit"><span data-en="Register interest" data-zh="登記意願">登記意願</span></button>
+        </div>
+      </div>
     </form>
-    <p class="form-ok" tabindex="-1" hidden data-en="Check your inbox to confirm. I'll write when copies can be ordered." data-zh="請到信箱確認訂閱。可以訂購時我會寫信給你。">請到信箱確認訂閱。可以訂購時我會寫信給你。</p>
-    <p class="team-line" data-en="Ordering copies for your team? &lt;a href=&quot;https://wa.me/60195513038?text=Hi%20Mikael%2C%20I%27d%20like%20to%20order%20print%20copies%20of%20the%20book%20for%20my%20team&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;WhatsApp me&lt;/a&gt; the rough number and I'll plan the print run around it." data-zh='想為團隊訂購？&lt;a href="https://wa.me/60195513038?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%82%BA%E5%9C%98%E9%9A%8A%E8%A8%82%E8%B3%BC%E7%B4%99%E6%9C%AC%E7%89%88%E3%80%8A%E7%9B%B4%E9%8A%B7%E5%AD%AB%E5%AD%90%E5%85%B5%E6%B3%95%E4%B9%8B%E4%B8%8D%E6%88%B0%E8%80%8C%E5%8B%9D%E3%80%8B" target="_blank" rel="noopener"&gt;WhatsApp 告訴我&lt;/a&gt;大概的本數，我會據此規劃印量。'>想為團隊訂購？<a href="https://wa.me/60195513038?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%82%BA%E5%9C%98%E9%9A%8A%E8%A8%82%E8%B3%BC%E7%B4%99%E6%9C%AC%E7%89%88%E3%80%8A%E7%9B%B4%E9%8A%B7%E5%AD%AB%E5%AD%90%E5%85%B5%E6%B3%95%E4%B9%8B%E4%B8%8D%E6%88%B0%E8%80%8C%E5%8B%9D%E3%80%8B" target="_blank" rel="noopener">WhatsApp 告訴我</a>大概的本數，我會據此規劃印量。</p>
+    <p id="print-note" class="note" data-en="No payment or order is required. Your email is only for printed-edition updates; you can opt out anytime." data-zh="不用付款，也不代表訂購。你的電郵只用於紙本書相關通知，隨時可取消。">不用付款，也不代表訂購。你的電郵只用於紙本書相關通知，隨時可取消。</p>
+    <p class="note"><a href="privacy.html" data-en="Privacy policy" data-zh="隱私政策">隱私政策</a></p>
+    <p class="team-line" data-en="Interested in copies for your team? &lt;a href=&quot;https://wa.me/60195513038?text=Hi%20Mikael%2C%20I%27m%20interested%20in%20print%20copies%20of%20the%20book%20for%20my%20team&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;WhatsApp me&lt;/a&gt; the approximate quantity you have in mind." data-zh='團隊也對紙本書有興趣？&lt;a href="https://wa.me/60195513038?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%82%BA%E5%9C%98%E9%9A%8A%E8%A9%A2%E5%95%8F%E7%B4%99%E6%9C%AC%E7%89%88%E3%80%8A%E7%9B%B4%E9%8A%B7%E5%AD%AB%E5%AD%90%E5%85%B5%E6%B3%95%E4%B9%8B%E4%B8%8D%E6%88%B0%E8%80%8C%E5%8B%9D%E3%80%8B" target="_blank" rel="noopener"&gt;WhatsApp 告訴我&lt;/a&gt;你預計有興趣的本數。'>團隊也對紙本書有興趣？<a href="https://wa.me/60195513038?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%82%BA%E5%9C%98%E9%9A%8A%E8%A9%A2%E5%95%8F%E7%B4%99%E6%9C%AC%E7%89%88%E3%80%8A%E7%9B%B4%E9%8A%B7%E5%AD%AB%E5%AD%90%E5%85%B5%E6%B3%95%E4%B9%8B%E4%B8%8D%E6%88%B0%E8%80%8C%E5%8B%9D%E3%80%8B" target="_blank" rel="noopener">WhatsApp 告訴我</a>你預計有興趣的本數。</p>
   </section>
 
   <section class="sec wrap" aria-labelledby="faq-h">
