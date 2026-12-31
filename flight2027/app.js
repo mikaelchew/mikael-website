@@ -62,14 +62,35 @@ const D=[
 {label:E('Plant a little seed','種下一顆小種子'),word:E('Make a difference','帶來改變'),wish:E('May the small good things you do grow into something bigger than you ever expected.','願你做的每一件小小好事，慢慢長成超乎想像的美好。')}]}
 ];
 const cardTags=q=>q.tags||[], norm=t=>String(t).toLowerCase().replace(/[^a-z]/g,'');
-const synonyms={beach:['coast','coastal','island'],city:['urban','modern','metropolis'],mountains:['mountain','alpine','hiking'],relax:['slow','wellness','peaceful'],culture:['heritage','history','art'],scenic:['nature','landscape','view'],social:['family','friends','nightlife'],snow:['winter','cool'],food:['culinary','cuisine','market'],luxury:['premium','shopping','resort'],nature:['forest','wildlife','nationalpark'],romantic:['couple','romance'],adventure:['outdoors','active','nature']};
-const score=(d)=>{const dt=new Set(cardTags(d).map(norm));let sum=0;for(let qi=0;qi<answers.length;qi++){const o=Q[qi].options.find(v=>v[0]===answers[qi]);if(!o)continue;o[5].forEach((tag,j)=>{if(dt.has(norm(tag)))sum+=j===0?5:j===1?4:2;else if((synonyms[tag]||[]).some(t=>dt.has(norm(t))))sum+=1.1})}return sum};
-function rank(){ranked=cities.map(d=>({d,s:score(d),t:hash(name()+'|'+answers.join('|')+'|'+d.id)%10000/10000*6})).sort((a,b)=>(b.s+b.t)-(a.s+a.t)).map(v=>v.d);seen=new Set()}
+// A destination must first match the scenery explicitly requested, then the activity.
+// Packing and aspirations are complimentary preferences, not substitutes for geography.
+const matchTraits={
+ sun:t=>hasAny(t,'warm','beach'),scarf:t=>hasAny(t,'cool','snow'),boots:t=>hasAny(t,'adventure','mountains'),camera:t=>hasAny(t,'scenic','art','city','urban'),book:t=>hasAny(t,'slow','learning','relax'),
+ sea:t=>hasAny(t,'beach','coastal','island'),peaks:t=>hasAny(t,'mountains'),skyline:t=>hasAny(t,'city','urban'),oldtown:t=>hasAny(t,'history'),green:t=>hasAny(t,'nature'),
+ eat:t=>hasAny(t,'food'),museum:t=>hasAny(t,'art','history'),climb:t=>t.has('adventure')&&hasAny(t,'mountains','nature'),nap:t=>hasAny(t,'relax','slow'),wander:t=>hasAny(t,'culture','adventure','scenic'),
+ together:t=>hasAny(t,'family','social','romantic'),freedom:t=>hasAny(t,'adventure','nature'),peace:t=>hasAny(t,'relax','slow'),curiosity:t=>hasAny(t,'culture','learning','history'),special:t=>hasAny(t,'luxury','romantic')
+};
+function hasAny(tags,...vals){return vals.some(t=>tags.has(t))}
+function matches(d,a=answers){const tags=new Set(cardTags(d).map(norm));return a.map(k=>Boolean(matchTraits[k]?.(tags)))}
+// Curated beach-holiday destinations, not every city that happens to have a coast.
+const beachHolidayIds=new Set('langkawi phuket krabi bali nha-trang boracay maldives santorini honolulu cancun zanzibar mauritius seychelles gold-coast fiji bora-bora redang puerto-vallarta punta-cana tioman-island el-nido phu-quoc hua-hin ko-samui pattaya goa lombok corfu chania key-west montego-bay willemstad bridgetown nassau tulum djerba papeete mo-orea nice palma-de-mallorca antalya'.split(' '));
+function score(d){const t=new Set(cardTags(d).map(norm)),[pack,view,activity,wish]=matches(d);let affinities=0;
+ // Single bounded conformance score per answer, with no synonym double counting.
+ for(let i=0;i<answers.length;i++){const opt=Q[i].options.find(x=>x[0]===answers[i]);if(!opt)continue;const primary=opt[5][0],secondary=opt[5][1];affinities+=(t.has(primary)?2:0)+(t.has(secondary)?1:0)}
+ // The two concrete travel choices outweigh the soft preferences. Genuine city
+ // skyline and luxury tags refine ties; a seeded tie-break can never defeat fit.
+ const urban=hasAny(t,'city','urban');
+ const experiencePriority=view?({sea:(!urban?300:0)+(beachHolidayIds.has(d.id)?200:0),peaks:!urban?300:0,skyline:t.has('urban')?300:0,oldtown:t.has('culture')&&!t.has('urban')?300:0,green:!urban&&t.has('scenic')?300:0}[answers[1]]||0):0;
+ return (view?10000:0)+(activity?1000:0)+experiencePriority+(pack?20:0)+(wish?20:0)+affinities+(answers[3]==='special'&&t.has('luxury')?2:0);
+}
+const stableGuestName=()=>typeof visitor==='undefined'?name():(visitor.trim().normalize('NFKC').toLowerCase()||'guest');
+function rank(){const seed=stableGuestName()+'|'+answers.join('|');ranked=cities.map(d=>({d,s:score(d),t:hash(seed+'|'+d.id)})).sort((a,b)=>b.s-a.s||a.t-b.t||a.d.id.localeCompare(b.d.id,'en')).map(v=>v.d);seen=new Set()}
+function rerollPool(){const close=ranked.filter(d=>{const [,v,a]=matches(d);return v&&a});if(answers[0]==='sun'&&answers[1]==='sea'&&answers[2]==='nap'){const resorts=close.filter(d=>beachHolidayIds.has(d.id));if(resorts.length)return resorts}return close.length?close:ranked}
 function style(d){const t=new Set(cardTags(d).map(norm));const any=(...v)=>v.some(x=>t.has(x));if(any('snow','alpine'))return 'snow';if(any('desert'))return 'desert';if(any('island','beach','coastal')&&any('warm','beach','island'))return 'coast';if(any('mountains','nature','wildlife','forest')&&!any('urban','city'))return 'forest';if(any('history','culture','heritage','oldtown')&&!any('city','urban','modern'))return 'village';if(any('coastal','beach'))return 'mediterranean';if(any('modern','urban','city','luxury'))return 'modern';return 'urban'}
-function goalDate(){let dates=[];for(let d=new Date(Date.UTC(2027,0,1));d.getUTCFullYear()===2027;d.setUTCDate(d.getUTCDate()+1)){if(d.getUTCDay()===6)dates.push(d.toISOString().slice(0,10))}const seed=hash(name()+'|'+destination.id+'|'+answers.join('|')+'|departure');return dates[(seed+dateOffset*17)%dates.length]}
+function goalDate(){let dates=[];for(let d=new Date(Date.UTC(2027,0,1));d.getUTCFullYear()===2027;d.setUTCDate(d.getUTCDate()+1)){if(d.getUTCDay()===6)dates.push(d.toISOString().slice(0,10))}const seed=hash(stableGuestName()+'|'+destination.id+'|'+answers.join('|')+'|departure');return dates[(seed+dateOffset*17)%dates.length]}
 function fmtDate(v){return new Intl.DateTimeFormat(lang==='zh'?'zh-Hant-TW':'en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(v+'T12:00:00Z'))}
 function selectDestination(d){destination=d; if(photos[d.id]){preloadPhoto=new Image();preloadPhoto.crossOrigin='anonymous';preloadPhoto.src=API_BASE+'/photo/'+encodeURIComponent(d.id)} seen.add(d.id);dateOffset=0;travelDate=goalDate();momentRevealed=false;wishes=[{category:E('Explore','探索'),word:E(d.en,d.zh||d.en),icon:'✈',color:'#a65b31',wish:E('May every place be glad you came.','願每一個你到過的地方，都留下美好的回憶。')}];dayIndex=0}
-function nextDestination(){let d=ranked.find(x=>!seen.has(x.id));if(!d){seen.clear();d=ranked[0]}if(d){selectDestination(d);view='flight';render()}}
+function nextDestination(){const pool=rerollPool();let d=pool.find(x=>!seen.has(x.id));if(!d&&pool.length){seen.clear();d=pool[0];toast(tr('You’ve seen your close matches. Explore all places for more choices.','你已看過最符合的目的地。可探索全部地方，尋找更多選擇。'))}if(d){selectDestination(d);view='flight';render()}}
 const motif=()=>{const pent=[0,2,4,7,9,12,14,16],seed=hash(name());return Array.from({length:5},(_,i)=>pent[((seed>>>((i*5)%25))+(i*3))%pent.length])};
 function syncSound(){const m=$('#bgmusic'),on=sound&&!m.paused;const b=$('#sound');b.textContent=on?'♫':'♫ ×';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?tr('Pause music','暫停音樂'):tr('Play music','播放音樂'));b.title=on?tr('Pause music','暫停音樂'):tr('Play music','播放音樂');}
 function playMotif(){if(!sound||document.hidden)return;const m=$('#bgmusic');m.volume=.55;if(m.paused){try{const attempt=m.play();if(attempt?.catch)attempt.catch(()=>syncSound());}catch{syncSound()}}syncSound();}
@@ -150,9 +171,15 @@ const storyWords=[
  {sea:E('the open sea','一片大海'),peaks:E('mountain peaks','壯麗山峰'),skyline:E('city lights','城市燈火'),oldtown:E('old streets','充滿故事的老街'),green:E('green gardens','翠綠花園')},
  {eat:E('local flavours','品嚐地道美食'),museum:E('a museum or market','逛博物館或市集'),climb:E('a trail adventure','步道探險'),nap:E('a quiet afternoon','享受寧靜午後'),wander:E('a little wandering','隨心探索')}
 ];
+const viewMatchWords={sea:E('sea views','海景'),peaks:E('mountain views','山景'),skyline:E('city life','城市風情'),oldtown:E('history','歷史風情'),green:E('nature','自然風景')};
+const activityMatchWords={eat:E('local food','地道美食'),museum:E('culture and history','文化歷史'),climb:E('outdoor adventure','戶外探險'),nap:E('unhurried moments','悠閒時光'),wander:E('room to explore','隨心探索')};
 function matchedStory(){
-  const words=storyWords.map((o,i)=>o[answers[i]]&&T(o[answers[i]]));
-  return words.every(Boolean)?tr('You packed '+words[0]+', dreamed of '+words[1]+' and chose '+words[2]+'.','你帶上'+words[0]+'，嚮往'+words[1]+'，選擇'+words[2]+'。'):'';
+ const [,v,a]=matches(destination),features=[];
+ if(v&&viewMatchWords[answers[1]])features.push(T(viewMatchWords[answers[1]]));
+ if(a&&activityMatchWords[answers[2]])features.push(T(activityMatchWords[answers[2]]));
+ if(features.length===2)return tr('Your match: '+features.join(' · ')+'.','你的旅行配對：'+features.join(' · ')+'。');
+ if(features.length===1)return tr('An alternative for '+features[0]+'.','適合'+features[0]+'的另一個選擇。');
+ return tr('A different place to discover.','另一個值得探索的地方。');
 }
 function reveal(){const d=destination,dt=new Set(cardTags(d).map(norm)),chosen=Q.flatMap((q,i)=>(q.options.find(v=>v[0]===answers[i])||[])[5]||[]),mt=[...new Set(chosen.filter(x=>dt.has(norm(x))))].slice(0,4);root.innerHTML='<section class="result fade"><div class="kicker">'+tr('YOUR 2027 MYSTERY DESTINATION','你的 2027 神秘目的地')+'</div><div class="result-card"><div class="result-art real-art">'+photoHTML(d)+'<div class="result-title"><h1>'+esc(cityName(d))+'</h1><p>'+esc(country(d))+' · '+esc(d.code||'2027')+'</p></div></div>'+photoCredit(d)+'<div class="result-copy"><p class="reason">'+esc(lang==='zh'?d.reasonZh||d.reasonEn:d.reasonEn)+'</p><p class="match-story">'+esc(matchedStory())+'</p><div class="label">'+tr('Your suggested travel date','建議出發日期')+'</div><strong style="font-size:1.35rem">'+esc(fmtDate(travelDate))+'</strong><button class="primary" id="accept" style="margin-top:14px">'+tr('Get my boarding pass','領取我的登機證')+'</button><div class="subactions"><button id="reroll">'+tr('Try another destination','換一個目的地')+'</button><button id="browse">'+tr('Explore all '+cities.length+' places','探索全部 '+cities.length+' 個地方')+'</button><button id="retry">'+tr('Play again','重新玩')+'</button></div></div></div></section>';bindPhoto(d);$('#accept').onclick=beginPass;$('#reroll').onclick=nextDestination;$('#browse').onclick=()=>{region='all';query='';view='browse';render()};$('#retry').onclick=()=>{quizIndex=0;answers.fill(null);view='quiz';render()}}
 
